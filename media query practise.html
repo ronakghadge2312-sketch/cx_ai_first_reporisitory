@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Query Practice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        .maindiv {
+            display: flex;
+            height: 100vh;
+            gap: 15px; 
+            padding: 15px; 
+            background-color: #f0f0f0; 
+        }
+
+        .maindiv div {
+            flex: 1 1 0; /* Ensures all visible boxes share space equally */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            border-radius: 8px; 
+        }
+
+        /* Red and Black Colors */
+        .maindiv div:nth-child(odd) {
+            background-color: red;
+        }
+
+        .maindiv div:nth-child(even) {
+            background-color: black;
+        }
+
+        /* MEDIA QUERIES (Important rule added to override default display) */
+
+        /* 1. Laptop/Tablet (Screen <= 991px) -> Show 4 boxes */
+        @media screen and (max-width: 991px) {
+            .maindiv .box-5, 
+            .maindiv .box-6 {
+                display: none !important;
+            }
+        }
+
+        /* 2. Tablet/Large Mobile (Screen <= 767px) -> Show 3 boxes */
+        @media screen and (max-width: 767px) {
+            .maindiv .box-4, 
+            .maindiv .box-5, 
+            .maindiv .box-6 {
+                display: none !important;
+            }
+        }
+
+        /* 3. Small Mobile (Screen <= 575px) -> Show 2 boxes */
+        @media screen and (max-width: 575px) {
+            .maindiv .box-3, 
+            .maindiv .box-4, 
+            .maindiv .box-5, 
+            .maindiv .box-6 {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="maindiv">
+        <div class="box-1">box-1</div>
+        <div class="box-2">box-2</div>
+        <div class="box-3">box-3</div>
+        <div class="box-4">box-4</div>
+        <div class="box-5">box-5</div>
+        <div class="box-6">box-6</div>
+    </div>
+</body>
+</html>
